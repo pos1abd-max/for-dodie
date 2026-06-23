@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لحبيبتي داليا</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* تعديل الخلفية لتكون وردية بالكامل */
+            background-color: #ffb3d9; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* أنميشن القلوب المتطايرة */
+        .heart {
+            position: absolute;
+            color: #ff3399;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* كارت الأسئلة */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            color: #d81b60;
+            margin-bottom: 25px;
+            font-size: 24px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #ff66b2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ff3399;
+            transform: scale(1.05);
+        }
+
+        /* رسالة النهاية */
+        .final-message {
+            font-size: 22px;
+            color: #d81b60;
+            line-height: 1.8;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="card" id="quiz-card">
+        <div id="question-container">
+            <h2 id="question-text">شلون الحلوه مالتي جانت مرتاحه بالنومه؟</h2>
+            <div class="btn-container" id="answers-container">
+                <button onclick="nextQuestion(1, 'yes')">مرتاحه</button>
+                <button onclick="nextQuestion(1, 'yes-much')">كلش مرتاحه</button>
+            </div>
+        </div>
+        
+        <div id="final-box" class="final-message">
+            داليا يحبيبه گلبي وطفلتي الحلوه الله لا يحرمني منج ويحفضج الي طول العمر احبج هوايه اني فوكك ما تتصورين وما اتخيل حياتي بدونج دلوعتي 💖✨
+        </div>
+    </div>
+
+    <script>
+        // توليد القلوب بشكل عشوائي ومستمر
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💖';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // نظام الأسئلة والاختيارات والتعديلات الجديدة
+        function nextQuestion(step, choice) {
+            const qText = document.getElementById('question-text');
+            const ansContainer = document.getElementById('answers-container');
+            const qContainer = document.getElementById('question-container');
+            const finalBox = document.getElementById('final-box');
+
+            if (step === 1) {
+                // الانتقال للسؤال الثاني
+                qText.innerText = "تحبيني؟";
+                ansContainer.innerHTML = `
+                    <button onclick="nextQuestion(2, 'love')">احــبك</button>
+                    <button onclick="nextQuestion(2, 'love-much')">كلش احــبك</button>
+                `;
+            } else if (step === 2) {
+                // الانتقال للسؤال الثالث
+                qText.innerText = "اذا شفتيني هسه شراح تسوين؟";
+                ansContainer.innerHTML = `
+                    <button onclick="nextQuestion(3, 'kiss')">افرح وابوسك</button>
+                    <button onclick="nextQuestion(3, 'just-happy')">بس افرح</button>
+                `;
+            } else if (step === 3) {
+                if (choice === 'just-happy') {
+                    // التعديل الجديد: إذا اختارت "بس افرح" يظهر سؤال "مراح تبوسيني؟"
+                    qText.innerText = "مراح تبوسيني؟";
+                    ansContainer.innerHTML = `
+                        <button onclick="nextQuestion(3.5, 'will-kiss')">لا ابوسك</button>
+                        <button onclick="nextQuestion(3.5, 'wont-kiss')">اي ما ابوسك</button>
+                    `;
+                } else {
+                    // إذا اختارت "افرح وابوسك" تذهب مباشرة للسؤال الرابع جاهزة للمفاجأة
+                    goToReadyQuestion(qText, ansContainer);
+                }
+            } else if (step === 3.5) {
+                // بعد الإجابة على "مراح تبوسيني؟" ننتقل للسؤال الرابع
+                goToReadyQuestion(qText, ansContainer);
+            } else if (step === 4) {
+                // إخفاء الأسئلة وإظهار رسالة الحب النهائية لداليا
+                qContainer.style.display = 'none';
+                finalBox.style.display = 'block';
+                
+                // تكثيف القلوب احتفالاً بالنهاية
+                setInterval(createHeart, 150);
+            }
+        }
+
+        // دالة مساعدة للانتقال للسؤال الرابع للاختصار
+        function goToReadyQuestion(qText, ansContainer) {
+            qText.innerText = "جاهزه للمفاجأه؟";
+            ansContainer.innerHTML = `
+                <button onclick="nextQuestion(4, 'ready')">يي جاهزه</button>
+            `;
+        }
+    </script>
+</body>
+</html>
